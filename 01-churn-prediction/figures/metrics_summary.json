@@ -1,0 +1,6 @@
+{
+  "logistic_auc": 0.8339981156591827,
+  "lightgbm_auc": 0.842363760605888,
+  "auc_lift_vs_logistic": 0.00836564494670533,
+  "best_model": "lightgbm"
+}
