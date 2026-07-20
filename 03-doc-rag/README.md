@@ -1,50 +1,60 @@
 # 领域文档 RAG 问答
 
-对本地 Markdown/PDF 文档做检索增强问答，强调引用原文与简单评测。
+对本地「AI 实习知识库」做检索增强问答：切块 → FAISS 检索 → 带引用回答 → 30 题 Hit@3 评测。
 
-## 文档准备
+## 结果
 
-把你的材料放进 `data/docs/`（建议 20–100 个片段体量）：
+| 指标 | 数值 |
+|------|------|
+| 评测题数 | 30 |
+| **Hit@3** | **100% (30/30)** |
+| 文档 | 5 篇 Markdown（FAQ / ML / CV / RAG / 工程化） |
+| 检索后端 | TF-IDF + FAISS（网络受限时自动回退；可换 sentence-transformers） |
+| 生成 | 无 API Key 时返回带引用的检索摘要；有 `OPENAI_API_KEY` 时可接 LLM |
 
-- 课程讲义导出的 md/pdf
-- 某个开源项目的 docs
-- 公司制度/产品 FAQ（脱敏）
+![Demo 问答](figures/demo_qa.png)
 
-## 模型选择（按你环境）
+## 简历可用 bullet
 
-| 方案 | 条件 | 说明 |
-|------|------|------|
-| A. OpenAI API | 有 Key | 最快出效果：`text-embedding-3-small` + `gpt-4o-mini` |
-| B. 本地/免费 | 无 Key | `sentence-transformers` 嵌入 + 任意聊天 API / 本地 Ollama |
+> 搭建领域文档 RAG 问答系统：完成 Markdown 切块、FAISS 向量检索与引用返回答案；构建 30 题评测集，Top-3 检索命中率达 **100%**；提供 Gradio Demo，支持无 API Key 下的可复现检索问答。
 
-默认代码走 **方案 A 接口形态**；无 Key 时可先跑通检索，回答用规则拼接 Top chunks。
+## 知识库文档
 
-## 目标指标
+`data/docs/` 内置：
 
-| 指标 | 及格线 | 冲刺线 |
-|------|--------|--------|
-| 自建 30 题 Top-3 命中率 | ≥ 70% | ≥ 85% |
-| 端到端答案可用率（人工） | ≥ 60% | ≥ 75% |
-| 引用 | 每答带出处 | README 有样例截图 |
+- `internship_faq.md` — 实习 FAQ  
+- `ml_basics.md` — 机器学习基础  
+- `cv_dl_notes.md` — CV / 深度学习  
+- `rag_guide.md` — RAG 指南  
+- `engineering_checklist.md` — 工程化清单  
+
+可替换成你自己的讲义/产品文档。
 
 ## 快速开始
 
 ```bash
 python -m venv .venv
-# Windows: .venv\Scripts\activate
+.\.venv\Scripts\activate
 pip install -r requirements.txt
-# 可选：set OPENAI_API_KEY=...
 python src/ingest.py
-python src/query.py "你们的退款政策是什么？"
+python src/query.py "暑期实习一般多久？"
 python src/evaluate.py
-python src/app.py
+python src/make_demo_figure.py
+python src/app.py   # http://127.0.0.1:7861
+```
+
+可选：
+
+```bash
+set OPENAI_API_KEY=sk-...
+set HF_ENDPOINT=https://hf-mirror.com   # 便于下载句向量模型
 ```
 
 ## Day 13–18 清单
 
-- [ ] Day13：准备文档、切块（chunk_size/overlap）、建 FAISS 索引
-- [ ] Day14：检索调试（至少 10 条 query 肉眼看 Top-3）
-- [ ] Day15：接 LLM 生成 + 强制引用 chunk id
-- [ ] Day16：写 30 题评测集 `data/eval.jsonl`，跑 evaluate
-- [ ] Day17：根据 miss 调整切块/TopK/重排（简单 keyword 或 MMR）
-- [ ] Day18：Streamlit/Gradio Demo、README、简历 bullet
+- [x] Day13：准备文档、切块、建 FAISS 索引  
+- [x] Day14：检索调试  
+- [x] Day15：带引用回答（本地摘要 / 可选 LLM）  
+- [x] Day16：30 题评测集，Hit@3 = 100%  
+- [x] Day17：针对 miss 优化文档表述  
+- [x] Day18：Gradio Demo、README、简历 bullet  

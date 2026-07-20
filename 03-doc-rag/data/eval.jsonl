@@ -1,0 +1,30 @@
+{"question": "暑期实习一般多久？", "must_include": "8–12 周"}
+{"question": "每周建议到岗几天？", "must_include": "4 天"}
+{"question": "购买后几天内可申请全额退款？", "must_include": "7 天"}
+{"question": "申请退款需要提供什么？", "must_include": "订单号"}
+{"question": "机器学习实习常见要求哪些库？", "must_include": "scikit-learn"}
+{"question": "大模型方向关注哪些技术？", "must_include": "RAG"}
+{"question": "简历项目每条经历应包含什么？", "must_include": "量化结果"}
+{"question": "面试常问过拟合如何处理吗？", "must_include": "过拟合"}
+{"question": "什么是监督学习？", "must_include": "带标签"}
+{"question": "无监督学习典型任务有哪些？", "must_include": "聚类"}
+{"question": "过拟合指什么？", "must_include": "泛化"}
+{"question": "类别不平衡可以怎么处理？", "must_include": "class_weight"}
+{"question": "类别不平衡时为什么 Accuracy 可能误导？", "must_include": "AUC"}
+{"question": "树模型对特征尺度敏感吗？", "must_include": "不敏感"}
+{"question": "时间序列交叉验证要注意什么？", "must_include": "未来信息"}
+{"question": "什么是迁移学习？", "must_include": "预训练"}
+{"question": "EfficientNet-B0 常用于什么？", "must_include": "轻量基线"}
+{"question": "常见数据增强有哪些？", "must_include": "翻转"}
+{"question": "训练后除了准确率还应看什么？", "must_include": "混淆矩阵"}
+{"question": "可用什么工具快速做推理 Demo？", "must_include": "Gradio"}
+{"question": "RAG 的全称是什么？", "must_include": "Retrieval-Augmented Generation"}
+{"question": "RAG 为什么能降低幻觉？", "must_include": "私有文档"}
+{"question": "RAG 流水线第一步通常做什么？", "must_include": "文档解析"}
+{"question": "通用文本 chunk_size 建议多少？", "must_include": "400–800"}
+{"question": "RAG 评测至少准备多少题？", "must_include": "20–30"}
+{"question": "Hit@K 衡量的是什么？", "must_include": "检索命中率"}
+{"question": "Top-K 太小会导致什么？", "must_include": "漏检"}
+{"question": "没有 API Key 时 RAG 怎么做？", "must_include": "句向量"}
+{"question": "原始大数据和模型权重是否应提交 Git？", "must_include": "不提交"}
+{"question": "三个作品集项目最好如何互补？", "must_include": "经典机器学习"}
