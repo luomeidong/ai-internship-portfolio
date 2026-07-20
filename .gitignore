@@ -9,6 +9,7 @@ __pycache__/
 **/data/raw/train/
 **/data/raw/val/
 **/data/raw/all/
+**/data/downloads/
 **/data/processed/
 **/data/index/
 *.pt

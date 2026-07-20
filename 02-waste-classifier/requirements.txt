@@ -1,3 +1,5 @@
+# Install CUDA torch first (Windows example):
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
 torch>=2.1
 torchvision>=0.16
 timm>=0.9

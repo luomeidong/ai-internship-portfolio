@@ -5,7 +5,7 @@
 | 顺序 | 项目 | 目录 | 状态 | 说明 |
 |------|------|------|------|------|
 | 1 | 客户流失预测 | `01-churn-prediction/` | ✅ 已完成 | AUC 0.842，含 SHAP / ROC |
-| 2 | 垃圾图像分类 | `02-waste-classifier/` | 进行中 | PyTorch、迁移学习、Demo |
+| 2 | 垃圾图像分类 | `02-waste-classifier/` | ✅ 已完成 | Val Acc **94.6%**，含 Demo 图 |
 | 3 | 文档 RAG 问答 | `03-doc-rag/` | 待开始 | LLM 工程、检索、评测 |
 
 ## 环境建议
@@ -24,5 +24,5 @@
 ## 简历三条
 
 1. 基于电信用户数据构建流失预测（LightGBM），处理类别不平衡与随机搜索调参后验证集 AUC 达 **0.842**；用 SHAP 输出可解释特征报告。  
-2. 使用 PyTorch + EfficientNet-B0 完成垃圾图像分类，验证集准确率达 X%；部署 Gradio 推理界面。  
+2. 使用 PyTorch + EfficientNet-B0 完成 TrashNet 6 类垃圾图像分类，验证集准确率达 **94.6%**；部署 Gradio 推理界面。  
 3. 搭建领域文档 RAG（FAISS + 开源/API LLM），30 题评测集 Top-3 命中率 X%，答案正确率 Y%，回答带原文引用。  

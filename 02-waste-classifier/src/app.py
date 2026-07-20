@@ -50,4 +50,18 @@ demo = gr.Interface(
 )
 
 if __name__ == "__main__":
-    demo.launch()
+    examples = []
+    val_root = Path(__file__).resolve().parents[1] / "data" / "raw" / "val"
+    for cls in ("plastic", "glass", "paper"):
+        folder = val_root / cls
+        if folder.exists():
+            files = sorted(folder.glob("*"))
+            if files:
+                examples.append(str(files[0]))
+
+    demo.launch(
+        server_name="127.0.0.1",
+        server_port=7860,
+        share=False,
+        examples=examples or None,
+    )
